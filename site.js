@@ -1,7 +1,7 @@
 {
-const $ = (i) => document.getElementById(i);
+const $ = (i) => document.getElementById(i), all = (s, r = document) => [...r.querySelectorAll(s)];
 const el = (t, c, ...k) => { const e = document.createElement(t); if (c) e.className = c; e.append(...k); return e; };
-const NS = 'http://www.w3.org/2000/svg';
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 // Patch note et téléchargement : tout vient de versions.json.
 const day = (s) => new Date(s + 'T12:00').toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' });
@@ -19,33 +19,34 @@ fetch('versions.json', { cache: 'no-cache' }).then((r) => { if (!r.ok) throw 0; 
   $('meta').textContent = `Version ${d.versions[0].v}, ${ready ? d.taille + ', ' : ''}pour Windows 64 bits`;
   if (!ready) return;
   $('dl').href = d.telechargement; $('dl').firstChild.textContent = 'Télécharger Kustory'; $('dl').removeAttribute('aria-disabled');
-  for (const a of document.querySelectorAll('[data-dl]')) { a.href = d.telechargement; a.hidden = false; }
+  for (const a of all('[data-dl]')) { a.href = d.telechargement; a.hidden = false; }
   $('sha').textContent = d.sha256; $('print').hidden = false;
 }).catch(() => { $('list').textContent = 'Le patch note n’a pas pu se charger. Recharge la page pour réessayer.'; });
 
-// Coulures entre les parties : dessinées une fois, puis déplacées par le CSS au fil du défilement
-const LEN = [.5, .92, .3, .7, 1, .42, .8, .25, .62, .95, .36, .74, .5, .88, .3, .66];
-const svg = (w, h, d) => { const s = document.createElementNS(NS, 'svg'), p = document.createElementNS(NS, 'path'); s.setAttribute('viewBox', `0 0 ${w} ${h}`); s.setAttribute('width', w); s.setAttribute('height', h); p.setAttribute('d', d); s.append(p); return s; };
-let width = 0;
-function drips() {
-  if (innerWidth === width) return; width = innerWidth;
-  document.querySelectorAll('.drip').forEach((box, i) => {
-    const W = box.clientWidth, H = box.clientHeight, n = Math.max(5, Math.round(W / 105)), w = W / n, base = H * .2, falls = ['', '', '']; let s = `M${-w} 0V${base}`, end = -w;
-    for (let k = 0; k < n; k++) {
-      const r = w * (.2 + .09 * ((k * 7 + i) % 3)), x = k * w + w / 2 - r, gap = (x - end) / 2, L = (H - base - r - 8) * LEN[(k * 5 + i * 3) % 16];
-      falls[(k * 2 + i) % 3] += `M${x} 0V${base + L}a${r} ${r} 0 0 0 ${2 * r} 0V0Z`; s += `A${gap} ${gap * .8} 0 0 1 ${x} ${base}a${r} ${r * .55} 0 0 0 ${2 * r} 0`; end = x + 2 * r;
-    }
-    box.replaceChildren(...falls.map((d) => svg(W, H, d)), svg(W, H, s + `A${w} ${w * .5} 0 0 1 ${W + w} ${base}V0Z`));
-  });
+// Accueil : choisir un jeu change l'île, le ciel et l'image officielle. Les îles tournent seules jusqu'au premier clic.
+const worlds = all('.world'), skies = all('.sky'), games = all('.pick button'), top = $('top');
+const load = (w) => { const m = w.querySelector('.isle'); if (m.dataset.src) { m.src = m.dataset.src; delete m.dataset.src; } return m.decode().catch(() => {}); };
+let now = 0, turn = 0, wanted = 0, seen = true;
+async function world(i) {
+  if (i === now) return; wanted = i; await load(worlds[i]); if (wanted !== i) return;
+  now = i; [worlds, skies].forEach((g) => g.forEach((e, k) => e.classList.toggle('on', k === i))); games.forEach((b, k) => b.setAttribute('aria-pressed', k === i));
 }
-drips(); addEventListener('resize', drips);
-let crest = 'M0 240'; for (let x = 0; x <= 2000; x += 20) { const a = x / 1000 * Math.PI * 2; crest += `L${x} ${18 + Math.sin(a * 2) * 11 + Math.sin(a * 5) * 4}`; }
-document.querySelector('.tide path').setAttribute('d', crest + 'L2000 240Z');
+const stop = () => { clearInterval(turn); turn = 0; };
+games.forEach((b, i) => b.addEventListener('click', () => { stop(); world(i); }));
+addEventListener('load', () => {
+  let i = 1; const next = () => { if (i < worlds.length) load(worlds[i++]).then(() => setTimeout(next, 150)); }; next();
+  if (!calm) turn = setInterval(() => { if (seen && !document.hidden && !$('player').open && !top.matches(':focus-within, .hero:hover')) world((now + 1) % worlds.length); }, 6500);
+});
+new IntersectionObserver((e) => { seen = e.at(-1).isIntersecting; top.classList.toggle('off', !seen); }).observe(top);
+
+// Choix du personnage
+const heroes = all('.stage article'), cast = all('.cast button');
+cast.forEach((b, i) => b.addEventListener('click', () => { heroes.forEach((h, k) => h.classList.toggle('on', k === i)); cast.forEach((c, k) => c.setAttribute('aria-pressed', k === i)); }));
 
 // Vidéos officielles : un seul lecteur, chargé au clic
 const player = $('player'), close = () => player.close();
 document.addEventListener('click', (e) => {
-  const a = e.target.closest('.film'); if (!a || e.ctrlKey || e.metaKey || e.shiftKey || !player.showModal) return; e.preventDefault();
+  const a = e.target.closest('[data-v]'); if (!a || e.ctrlKey || e.metaKey || e.shiftKey || !player.showModal) return; e.preventDefault(); stop();
   const f = el('iframe'); f.src = `https://www.youtube-nocookie.com/embed/${a.dataset.v}?autoplay=1&rel=0&hl=fr`; f.title = a.dataset.title; f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.referrerPolicy = 'strict-origin-when-cross-origin';
   $('film-name').textContent = a.dataset.title; $('film-out').href = a.href; player.querySelector('.screen').replaceChildren(f); player.showModal();
 });
