@@ -13,6 +13,11 @@ fetch('versions.json', { cache: 'no-cache' }).then((r) => { if (!r.ok) throw 0; 
   const last = d.versions[0]; if ($('sky-v') && d.skylanders) $('sky-v').textContent = d.skylanders;
   const ready = /^https:\/\/|^[\w.-]+\.exe$/.test(d.telechargement);
   if (ready) for (const a of all('[data-dl]')) { a.href = d.telechargement; a.hidden = false; }
+  // « amis » : lien Google Drive de la version complète, ouvert aux seules personnes invitées. Vide, rien ne s'affiche.
+  if (/^https:\/\/drive\.google\.com\//.test(d.amis)) {
+    for (const a of all('[data-amis]')) { a.href = d.amis; a.target = '_blank'; a.rel = 'noopener'; a.hidden = false; }
+    for (const p of all('[data-si-amis]')) p.hidden = false;
+  }
   if (!$('list')) return;
   const show = (n) => $('list').replaceChildren(...d.versions.slice(0, n).map(row));
   show(6);
