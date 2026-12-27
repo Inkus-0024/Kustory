@@ -10,21 +10,23 @@ const row = (r) => {
   return el('article', 'rel', el('div', '', el('strong', '', r.v), t), el('div', '', el('h3', '', r.titre), el('ul', '', ...r.notes.map((n) => el('li', '', n)))));
 };
 fetch('versions.json', { cache: 'no-cache' }).then((r) => { if (!r.ok) throw 0; return r.json(); }).then((d) => {
+  const last = d.versions[0]; if ($('sky-v') && d.skylanders) $('sky-v').textContent = d.skylanders;
+  const ready = /^https:\/\/|^[\w.-]+\.exe$/.test(d.telechargement);
+  if (ready) for (const a of all('[data-dl]')) { a.href = d.telechargement; a.hidden = false; }
+  if (!$('list')) return;
   const show = (n) => $('list').replaceChildren(...d.versions.slice(0, n).map(row));
   show(6);
-  if (d.skylanders) $('sky-v').textContent = d.skylanders;
   $('more').hidden = d.versions.length < 7;
   $('more').onclick = () => { show(d.versions.length); $('more').hidden = true; };
-  const ready = /^https:\/\/|^[\w.-]+\.exe$/.test(d.telechargement);
-  $('meta').textContent = `Version ${d.versions[0].v}, ${ready ? d.taille + ', ' : ''}pour Windows 64 bits`;
+  const line = `Dernière version : ${last.v}, du ${day(last.date)}`;
+  $('meta').textContent = line; document.querySelector('.last').textContent = `${line}. ${ready ? d.taille + ', ' : ''}Windows 64 bits, édition publique.`;
   if (!ready) return;
   $('dl').href = d.telechargement; $('dl').firstChild.textContent = 'Télécharger Kustory'; $('dl').removeAttribute('aria-disabled');
-  for (const a of all('[data-dl]')) { a.href = d.telechargement; a.hidden = false; }
   $('sha').textContent = d.sha256; $('print').hidden = false;
-}).catch(() => { $('list').textContent = 'Le patch note n’a pas pu se charger. Recharge la page pour réessayer.'; });
+}).catch(() => { if ($('list')) $('list').textContent = 'Le patch note n’a pas pu se charger. Recharge la page pour réessayer.'; });
 
-// Accueil : choisir un jeu change l'île, le ciel et l'image officielle. Les îles tournent seules jusqu'au premier clic.
-const worlds = all('.world'), skies = all('.sky'), games = all('.pick button'), top = $('top');
+// Skylanders : choisir un jeu change l'île, le ciel et l'image officielle. Les îles tournent seules jusqu'au premier clic.
+const worlds = all('.world'), skies = all('.sky'), games = all('.pick button'), show = document.querySelector('.show');
 const load = (w) => { const m = w.querySelector('.isle'); if (m.dataset.src) { m.src = m.dataset.src; delete m.dataset.src; } return m.decode().catch(() => {}); };
 let now = 0, turn = 0, wanted = 0, seen = true;
 async function world(i) {
@@ -35,9 +37,9 @@ const stop = () => { clearInterval(turn); turn = 0; };
 games.forEach((b, i) => b.addEventListener('click', () => { stop(); world(i); }));
 addEventListener('load', () => {
   let i = 1; const next = () => { if (i < worlds.length) load(worlds[i++]).then(() => setTimeout(next, 150)); }; next();
-  if (!calm) turn = setInterval(() => { if (seen && !document.hidden && !$('player').open && !top.matches(':focus-within, .hero:hover')) world((now + 1) % worlds.length); }, 6500);
+  if (!calm && worlds.length) turn = setInterval(() => { if (seen && !document.hidden && !$('player').open && !show.matches(':focus-within') && !show.querySelector('.worlds').matches(':hover')) world((now + 1) % worlds.length); }, 6500);
 });
-new IntersectionObserver((e) => { seen = e.at(-1).isIntersecting; top.classList.toggle('off', !seen); }).observe(top);
+if (show) new IntersectionObserver((e) => { seen = e.at(-1).isIntersecting; show.classList.toggle('off', !seen); }).observe(show);
 
 // Choix du personnage
 const heroes = all('.stage article'), cast = all('.cast button');
