@@ -1,8 +1,16 @@
 {
  "amis": "https://drive.google.com/file/d/17Q93LHJ46PqkEPuePk5xvuyjRlgKprXU/view",
  "fichier": "0.28",
- "skylanders": "V0.21",
+ "skylanders": "V0.22",
  "versions": [
+  {
+   "v": "0.30",
+   "date": "2026-12-27",
+   "titre": "Une nouvelle icône pour la prison",
+   "notes": [
+    "La prison des nuages a une nouvelle icône dans le menu : un nuage percé d’une fenêtre à barreaux, plus grande et plus facile à reconnaître."
+   ]
+  },
   {
    "v": "0.29",
    "date": "2026-12-27",
