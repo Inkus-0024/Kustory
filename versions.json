@@ -1,7 +1,18 @@
 {
  "amis": "https://drive.google.com/file/d/17Q93LHJ46PqkEPuePk5xvuyjRlgKprXU/view",
- "skylanders": "V0.20",
+ "fichier": "0.28",
+ "skylanders": "V0.21",
  "versions": [
+  {
+   "v": "0.29",
+   "date": "2026-12-27",
+   "titre": "La prison des nuages",
+   "notes": [
+    "Un nouvel onglet, La prison des nuages, rassemble les 52 méchants de Trap Team. Chacun reste une ombre jusqu’à ce que tu le captures dans le jeu.",
+    "Un méchant capturé reste dans la collection même quand son piège sert à un autre. La collection suit ton compte Kustory.",
+    "Inkus peut remettre à zéro les Coffres d’Eon d’un ami depuis Kustory."
+   ]
+  },
   {
    "v": "0.28",
    "date": "2026-12-27",

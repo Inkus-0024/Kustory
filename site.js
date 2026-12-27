@@ -21,6 +21,11 @@ fetch('versions.json', { cache: 'no-cache' }).then((r) => { if (!r.ok) throw 0; 
   $('more').onclick = () => { show(d.versions.length); $('more').hidden = true; };
   const line = `Dernière version : ${last.v}, du ${day(last.date)}`;
   $('meta').textContent = line; document.querySelector('.last').textContent = `${line}. Pour Windows 64 bits.`;
+  // « fichier » : version encore sur le Drive quand elle est en retard sur le patch note.
+  if (d.fichier && d.fichier !== last.v) {
+    const late = `Le fichier à télécharger est encore la ${d.fichier}. La ${last.v} arrive bientôt.`, p = document.querySelector('[data-retard]');
+    p.textContent = late; p.hidden = false; document.querySelector('.last').append(' ' + late);
+  }
   if (!ready) return;
   open($('dl')); $('dl').firstChild.textContent = 'Télécharger la version amis'; $('dl').removeAttribute('aria-disabled');
 }).catch(() => { if ($('list')) $('list').textContent = 'Le patch note n’a pas pu se charger. Recharge la page pour réessayer.'; });
