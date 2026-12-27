@@ -292,8 +292,8 @@ gl_FragColor=vec4(o,1.);}` }));
   // ---------- Boucle, avec allègement si l'ordinateur peine
   let seen = true, id = 0, last = 0, slow = 0, count = 0;
   const loop = (now) => {
-    id = requestAnimationFrame(loop); const raw = (now - last) / 1000, dt = Math.min(.04, raw); last = now; target(); T += (goal - T) * (1 - Math.exp(-Math.min(.12, raw) * 7)); step(dt);
-    if (raw < .5) { slow += raw; if (++count === 45) { if (slow / 45 > .026) { if (dpr0 > 1) { dpr0 = Math.max(.9, dpr0 - .4); size(); } else if (sun.castShadow) sun.castShadow = false; else sea.material.uniforms.on.value = 0; } slow = count = 0; } }
+    id = requestAnimationFrame(loop); const raw = (now - last) / 1000, dt = Math.min(.04, raw); last = now; target(); T += (goal - T) * (1 - Math.exp(-Math.min(.4, raw) * 7)); step(dt);
+    if (raw < .5 && document.hasFocus()) { slow += raw; if (++count === 45) { if (slow / 45 > .026) { if (dpr0 > 1) { dpr0 = Math.max(.9, dpr0 - .4); size(); } else if (sun.castShadow) sun.castShadow = false; else sea.material.uniforms.on.value = 0; } slow = count = 0; } }
   };
   const run = () => { cancelAnimationFrame(id); if (seen && !document.hidden) { last = performance.now(); id = requestAnimationFrame(loop); } };
   new ResizeObserver(size).observe(stage); size(); T = goal;
