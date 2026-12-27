@@ -70,6 +70,7 @@ footer .w{padding-block:44px;display:flex;flex-wrap:wrap;gap:16px 40px;justify-c
 @supports(animation-timeline:view()){
 .twins article,.rel,.three li{animation:slide linear both;animation-timeline:view();animation-range:entry 0% cover 28%}.twins article:last-child{--sx:60px;--sr:3deg}@keyframes slide{from{transform:translate(var(--sx,0),90px) rotate(var(--sr,-2deg))}}
 .path::before,dd i{animation:line linear both;animation-timeline:view();animation-range:entry 0% cover 38%}@keyframes line{from{transform:scaleX(0)}}}
+@media(min-width:901px) and (max-width:1240px){.ch:not(.mid) .say{max-width:35vw}.ch:not(.mid) .say h2{font-size:3.7vw}.say p{font-size:17px}}
 @media(max-width:900px){.pin,.right .pin,.mid .pin{align-items:flex-end;justify-content:flex-start;padding:0 clamp(18px,4vw,44px) 5vh}.say,.mid .say{max-width:620px;text-align:left}.say p,.mid .say p{font-size:17px;margin:12px 0 0;max-width:none}.say h2{font-size:clamp(27px,6vw,42px)}
 .path{grid-template-columns:minmax(0,1fr);gap:30px}.path::before{left:15px;right:auto;top:0;bottom:0;height:auto;width:6px;transform-origin:top;animation-name:down}.path li{padding:2px 0 0 62px}@keyframes down{from{transform:scaleY(0)}}
 .net,.twins{grid-template-columns:minmax(0,1fr)}.games{grid-template-columns:repeat(2,minmax(0,1fr))}.three{grid-template-columns:minmax(0,1fr)}}
