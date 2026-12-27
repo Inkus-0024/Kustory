@@ -1,7 +1,4 @@
 {
- "telechargement": "Kustory-Installation.exe",
- "taille": "13,7 Mo",
- "sha256": "4d486a3658018f959935941b060cfec600e711cb3fd55f17602f99d6ac7a6560",
  "amis": "https://drive.google.com/file/d/17Q93LHJ46PqkEPuePk5xvuyjRlgKprXU/view",
  "skylanders": "V0.20",
  "versions": [
@@ -13,8 +10,7 @@
     "Une manette dessinée à l’écran permet de changer le rôle de A, B, X, Y, des gâchettes et des clics de sticks.",
     "Vibrations, symboles affichés en jeu et raccourcis se règlent au même endroit.",
     "Une roue peut être activée pour changer vite de personnage.",
-    "Les symboles PlayStation s’affichent avec une manette PlayStation.",
-    "L’édition du site reçoit une nouvelle jaquette et dix héros originaux."
+    "Les symboles PlayStation s’affichent avec une manette PlayStation."
    ]
   },
   {

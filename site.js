@@ -11,23 +11,18 @@ const row = (r) => {
 };
 fetch('versions.json', { cache: 'no-cache' }).then((r) => { if (!r.ok) throw 0; return r.json(); }).then((d) => {
   const last = d.versions[0]; if ($('sky-v') && d.skylanders) $('sky-v').textContent = d.skylanders;
-  const ready = /^https:\/\/|^[\w.-]+\.exe$/.test(d.telechargement);
-  if (ready) for (const a of all('[data-dl]')) { a.href = d.telechargement; a.hidden = false; }
-  // « amis » : lien Google Drive de la version complète, ouvert aux seules personnes invitées. Vide, rien ne s'affiche.
-  if (/^https:\/\/drive\.google\.com\//.test(d.amis)) {
-    for (const a of all('[data-amis]')) { a.href = d.amis; a.target = '_blank'; a.rel = 'noopener'; a.hidden = false; }
-    for (const p of all('[data-si-amis]')) p.hidden = false;
-  }
+  // « amis » : lien Google Drive de Kustory, ouvert aux seules personnes invitées.
+  const ready = /^https:\/\/drive\.google\.com\//.test(d.amis), open = (a) => { a.href = d.amis; a.target = '_blank'; a.rel = 'noopener'; a.hidden = false; };
+  if (ready) all('[data-dl]').forEach(open);
   if (!$('list')) return;
   const show = (n) => $('list').replaceChildren(...d.versions.slice(0, n).map(row));
   show(6);
   $('more').hidden = d.versions.length < 7;
   $('more').onclick = () => { show(d.versions.length); $('more').hidden = true; };
   const line = `Dernière version : ${last.v}, du ${day(last.date)}`;
-  $('meta').textContent = line; document.querySelector('.last').textContent = `${line}. ${ready ? d.taille + ', ' : ''}Windows 64 bits, édition publique.`;
+  $('meta').textContent = line; document.querySelector('.last').textContent = `${line}. Pour Windows 64 bits.`;
   if (!ready) return;
-  $('dl').href = d.telechargement; $('dl').firstChild.textContent = 'Télécharger Kustory'; $('dl').removeAttribute('aria-disabled');
-  $('sha').textContent = d.sha256; $('print').hidden = false;
+  open($('dl')); $('dl').firstChild.textContent = 'Télécharger la version amis'; $('dl').removeAttribute('aria-disabled');
 }).catch(() => { if ($('list')) $('list').textContent = 'Le patch note n’a pas pu se charger. Recharge la page pour réessayer.'; });
 
 // Skylanders : choisir un jeu change l'île, le ciel et l'image officielle. Les îles tournent seules jusqu'au premier clic.
