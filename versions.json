@@ -1,0 +1,252 @@
+{
+ "telechargement": "",
+ "taille": "",
+ "sha256": "",
+ "skylanders": "V0.20",
+ "versions": [
+  {
+   "v": "0.28",
+   "date": "2026-12-27",
+   "titre": "Ta manette, tes boutons",
+   "notes": [
+    "Une manette dessinée à l’écran permet de changer le rôle de A, B, X, Y, des gâchettes et des clics de sticks.",
+    "Vibrations, symboles affichés en jeu et raccourcis se règlent au même endroit.",
+    "Une roue peut être activée pour changer vite de personnage.",
+    "Les symboles PlayStation s’affichent avec une manette PlayStation."
+   ]
+  },
+  {
+   "v": "0.27",
+   "date": "2026-12-27",
+   "titre": "Le boîtier et sa notice",
+   "notes": [
+    "Le boîtier s’ouvre sur un livret et un disque qui tourne.",
+    "« Découvrir le projet » ouvre une notice dont tu tournes les pages."
+   ]
+  },
+  {
+   "v": "0.26",
+   "date": "2026-12-27",
+   "titre": "Les coffres restent les coffres",
+   "notes": [
+    "Une vraie figurine ne débloque plus sa version virtuelle, qui se gagne seulement dans les Coffres d’Eon."
+   ]
+  },
+  {
+   "v": "0.25",
+   "date": "2026-12-27",
+   "titre": "Vraies et virtuelles séparées",
+   "notes": [
+    "Une figurine réelle et sa version virtuelle ont chacune leur niveau et leur or."
+   ]
+  },
+  {
+   "v": "0.24",
+   "date": "2026-12-27",
+   "titre": "Nouvelle salle des coffres",
+   "notes": [
+    "Un modèle de coffre différent par jeu, dans une salle en pierre.",
+    "En fin de partie à deux, l’ami choisit où garder la sauvegarde et reçoit les succès.",
+    "Le bouton Xbox ouvre le menu des figurines chez l’ami.",
+    "Un onglet montre les vraies figurines débloquées avec le portail."
+   ]
+  },
+  {
+   "v": "0.23",
+   "date": "2026-12-27",
+   "titre": "Plein écran chez l’ami",
+   "notes": [
+    "Le jeu passe en plein écran dès que vous êtes connectés. Échap pour sortir, F11 pour revenir."
+   ]
+  },
+  {
+   "v": "0.22",
+   "date": "2026-12-27",
+   "titre": "Une image plus nette à deux",
+   "notes": [
+    "L’image envoyée garde un débit fixe.",
+    "Quatre qualités au choix : Petite connexion, Nette, Très nette et Maximum."
+   ]
+  },
+  {
+   "v": "0.21",
+   "date": "2026-12-27",
+   "titre": "Plusieurs figurines pour l’ami",
+   "notes": [
+    "Le deuxième joueur peut poser un Swap Force en deux parties, un piège, un véhicule ou un objet en plus."
+   ]
+  },
+  {
+   "v": "0.20",
+   "date": "2026-12-27",
+   "titre": "Ta progression te suit",
+   "notes": [
+    "Sauvegardes, succès, figurines gagnées et coffres sont liés au compte Kustory et se retrouvent sur un autre PC.",
+    "Sans Internet, tout reste sur le PC et part plus tard."
+   ]
+  },
+  {
+   "v": "0.19",
+   "date": "2026-12-27",
+   "titre": "Jouer à deux",
+   "notes": [
+    "Invite un ami Kustory : il voit ton écran et devient le joueur 2, avec son propre portail."
+   ]
+  },
+  {
+   "v": "0.18",
+   "date": "2026-12-27",
+   "titre": "Le portail lit les figurines",
+   "notes": [
+    "La page Vrai Portail active enfin la lecture des figurines.",
+    "Après l’installation, Kustory propose de mettre le fichier .iso à la corbeille.",
+    "Le portail reste au centre et le monde change autour."
+   ]
+  },
+  {
+   "v": "0.17",
+   "date": "2026-12-26",
+   "titre": "Skylanders : Kustory Edition",
+   "notes": [
+    "Interface refaite de zéro, avec une île en 3D par jeu.",
+    "Nouvelle musique sur l’accueil.",
+    "Le logo de Kustory habille l’installateur."
+   ]
+  },
+  {
+   "v": "0.16",
+   "date": "2026-12-26",
+   "titre": "Installer en une fenêtre",
+   "notes": [
+    "Glisse le fichier de ton jeu, vérifie la place libre et clique sur Installer."
+   ]
+  },
+  {
+   "v": "0.15",
+   "date": "2026-12-26",
+   "titre": "Installation tout-en-un",
+   "notes": [
+    "Le bouton Installer prépare la version PC et copie le jeu, après avoir vérifié la place."
+   ]
+  },
+  {
+   "v": "0.14",
+   "date": "2026-12-26",
+   "titre": "Fiches et portail plus simples",
+   "notes": [
+    "Chaque figurine affiche niveau, expérience, or et temps de jeu.",
+    "Un seul bouton installe le nécessaire pour le portail."
+   ]
+  },
+  {
+   "v": "0.13",
+   "date": "2026-12-26",
+   "titre": "Vrai Portail",
+   "notes": [
+    "Un onglet montre ton portail et les figurines posées dessus.",
+    "Les Coffres d’Eon deviennent une salle en 3D, avec des cartes à retourner.",
+    "La collection se trie par jeu, sorte et élément."
+   ]
+  },
+  {
+   "v": "0.12",
+   "date": "2026-12-26",
+   "titre": "Les Coffres d’Eon",
+   "notes": [
+    "Un coffre par jeu, jusqu’à trois figurines virtuelles, toutes les 24 heures.",
+    "Chaque jeu garde son propre mode."
+   ]
+  },
+  {
+   "v": "0.11",
+   "date": "2026-12-26",
+   "titre": "Figurines réparées",
+   "notes": [
+    "Correction de l’ajout des figurines, bloqué sous Windows.",
+    "Une image par jeu sur les cartes."
+   ]
+  },
+  {
+   "v": "0.10",
+   "date": "2026-12-26",
+   "titre": "Nouvelle interface Skylanders",
+   "notes": [
+    "Une carte par jeu, un menu toujours visible et une collection rangée par série."
+   ]
+  },
+  {
+   "v": "0.9",
+   "date": "2026-12-26",
+   "titre": "Le moteur Core of Light",
+   "notes": [
+    "Installation, mise à jour et lancement des six jeux en version PC.",
+    "Réglages, profils, succès et sauvegardes avec copies automatiques."
+   ]
+  },
+  {
+   "v": "0.8",
+   "date": "2026-12-26",
+   "titre": "Musique et ouverture",
+   "notes": [
+    "Musiques avec fondus et réglage du volume.",
+    "Nouvelle animation d’ouverture du boîtier et arrivée du boîtier « Bientôt »."
+   ]
+  },
+  {
+   "v": "0.7",
+   "date": "2026-12-26",
+   "titre": "Le K devient une manette",
+   "notes": [
+    "Nouveau logo de Kustory et nouvelle couverture pour Skylanders."
+   ]
+  },
+  {
+   "v": "0.6",
+   "date": "2026-12-26",
+   "titre": "L’étagère",
+   "notes": [
+    "L’accueil devient une étagère en 3D, où chaque projet est un boîtier de jeu."
+   ]
+  },
+  {
+   "v": "0.5",
+   "date": "2026-12-26",
+   "titre": "Noir et blanc",
+   "notes": [
+    "Accueil en pleine page, en noir et blanc, avec de l’encre animée."
+   ]
+  },
+  {
+   "v": "0.4",
+   "date": "2026-12-26",
+   "titre": "Profils",
+   "notes": [
+    "Photo de profil, description et icône Amis séparée."
+   ]
+  },
+  {
+   "v": "0.3",
+   "date": "2026-12-26",
+   "titre": "Comptes et amis",
+   "notes": [
+    "Création de compte et ajout d’amis par pseudo."
+   ]
+  },
+  {
+   "v": "0.2",
+   "date": "2026-12-26",
+   "titre": "Inkus Factory",
+   "notes": [
+    "Kustory prend la signature Inkus Factory, et l’accueil est simplifié."
+   ]
+  },
+  {
+   "v": "0.1",
+   "date": "2026-12-26",
+   "titre": "Première version",
+   "notes": [
+    "Kustory réunit les projets d’Inkus, avec un premier launcher pour les six jeux Skylanders."
+   ]
+  }
+ ]
+}
