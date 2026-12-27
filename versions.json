@@ -1,10 +1,10 @@
 {
  "amis": "https://drive.google.com/file/d/17Q93LHJ46PqkEPuePk5xvuyjRlgKprXU/view",
- "fichier": "0.28",
  "skylanders": "V0.22",
  "versions": [
   {
    "v": "0.30",
+   "projets": ["Skylanders"],
    "date": "2026-12-27",
    "titre": "Une nouvelle icône pour la prison",
    "notes": [
@@ -13,6 +13,7 @@
   },
   {
    "v": "0.29",
+   "projets": ["Skylanders"],
    "date": "2026-12-27",
    "titre": "La prison des nuages",
    "notes": [
@@ -23,6 +24,7 @@
   },
   {
    "v": "0.28",
+   "projets": ["Skylanders"],
    "date": "2026-12-27",
    "titre": "Ta manette, tes boutons",
    "notes": [
@@ -34,6 +36,7 @@
   },
   {
    "v": "0.27",
+   "projets": ["Kustory"],
    "date": "2026-12-27",
    "titre": "Le boîtier et sa notice",
    "notes": [
@@ -43,6 +46,7 @@
   },
   {
    "v": "0.26",
+   "projets": ["Skylanders"],
    "date": "2026-12-27",
    "titre": "Les coffres restent les coffres",
    "notes": [
@@ -51,6 +55,7 @@
   },
   {
    "v": "0.25",
+   "projets": ["Skylanders"],
    "date": "2026-12-27",
    "titre": "Vraies et virtuelles séparées",
    "notes": [
@@ -59,6 +64,7 @@
   },
   {
    "v": "0.24",
+   "projets": ["Skylanders"],
    "date": "2026-12-27",
    "titre": "Nouvelle salle des coffres",
    "notes": [
@@ -70,6 +76,7 @@
   },
   {
    "v": "0.23",
+   "projets": ["Skylanders"],
    "date": "2026-12-27",
    "titre": "Plein écran chez l’ami",
    "notes": [
@@ -78,6 +85,7 @@
   },
   {
    "v": "0.22",
+   "projets": ["Skylanders"],
    "date": "2026-12-27",
    "titre": "Une image plus nette à deux",
    "notes": [
@@ -87,6 +95,7 @@
   },
   {
    "v": "0.21",
+   "projets": ["Skylanders"],
    "date": "2026-12-27",
    "titre": "Plusieurs figurines pour l’ami",
    "notes": [
@@ -95,6 +104,7 @@
   },
   {
    "v": "0.20",
+   "projets": ["Kustory", "Skylanders"],
    "date": "2026-12-27",
    "titre": "Ta progression te suit",
    "notes": [
@@ -104,6 +114,7 @@
   },
   {
    "v": "0.19",
+   "projets": ["Skylanders"],
    "date": "2026-12-27",
    "titre": "Jouer à deux",
    "notes": [
@@ -112,6 +123,7 @@
   },
   {
    "v": "0.18",
+   "projets": ["Skylanders"],
    "date": "2026-12-27",
    "titre": "Le portail lit les figurines",
    "notes": [
@@ -122,6 +134,7 @@
   },
   {
    "v": "0.17",
+   "projets": ["Kustory", "Skylanders"],
    "date": "2026-12-26",
    "titre": "Skylanders : Kustory Edition",
    "notes": [
@@ -132,6 +145,7 @@
   },
   {
    "v": "0.16",
+   "projets": ["Skylanders"],
    "date": "2026-12-26",
    "titre": "Installer en une fenêtre",
    "notes": [
@@ -140,6 +154,7 @@
   },
   {
    "v": "0.15",
+   "projets": ["Skylanders"],
    "date": "2026-12-26",
    "titre": "Installation tout-en-un",
    "notes": [
@@ -148,6 +163,7 @@
   },
   {
    "v": "0.14",
+   "projets": ["Skylanders"],
    "date": "2026-12-26",
    "titre": "Fiches et portail plus simples",
    "notes": [
@@ -157,6 +173,7 @@
   },
   {
    "v": "0.13",
+   "projets": ["Skylanders"],
    "date": "2026-12-26",
    "titre": "Vrai Portail",
    "notes": [
@@ -167,6 +184,7 @@
   },
   {
    "v": "0.12",
+   "projets": ["Skylanders"],
    "date": "2026-12-26",
    "titre": "Les Coffres d’Eon",
    "notes": [
@@ -176,6 +194,7 @@
   },
   {
    "v": "0.11",
+   "projets": ["Skylanders"],
    "date": "2026-12-26",
    "titre": "Figurines réparées",
    "notes": [
@@ -185,6 +204,7 @@
   },
   {
    "v": "0.10",
+   "projets": ["Skylanders"],
    "date": "2026-12-26",
    "titre": "Nouvelle interface Skylanders",
    "notes": [
@@ -193,6 +213,7 @@
   },
   {
    "v": "0.9",
+   "projets": ["Skylanders"],
    "date": "2026-12-26",
    "titre": "Le moteur Core of Light",
    "notes": [
@@ -202,6 +223,7 @@
   },
   {
    "v": "0.8",
+   "projets": ["Kustory"],
    "date": "2026-12-26",
    "titre": "Musique et ouverture",
    "notes": [
@@ -211,6 +233,7 @@
   },
   {
    "v": "0.7",
+   "projets": ["Kustory", "Skylanders"],
    "date": "2026-12-26",
    "titre": "Le K devient une manette",
    "notes": [
@@ -219,6 +242,7 @@
   },
   {
    "v": "0.6",
+   "projets": ["Kustory"],
    "date": "2026-12-26",
    "titre": "L’étagère",
    "notes": [
@@ -227,6 +251,7 @@
   },
   {
    "v": "0.5",
+   "projets": ["Kustory"],
    "date": "2026-12-26",
    "titre": "Noir et blanc",
    "notes": [
@@ -235,6 +260,7 @@
   },
   {
    "v": "0.4",
+   "projets": ["Kustory"],
    "date": "2026-12-26",
    "titre": "Profils",
    "notes": [
@@ -243,6 +269,7 @@
   },
   {
    "v": "0.3",
+   "projets": ["Kustory"],
    "date": "2026-12-26",
    "titre": "Comptes et amis",
    "notes": [
@@ -251,6 +278,7 @@
   },
   {
    "v": "0.2",
+   "projets": ["Kustory"],
    "date": "2026-12-26",
    "titre": "Inkus Factory",
    "notes": [
@@ -259,6 +287,7 @@
   },
   {
    "v": "0.1",
+   "projets": ["Kustory", "Skylanders"],
    "date": "2026-12-26",
    "titre": "Première version",
    "notes": [

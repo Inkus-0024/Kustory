@@ -7,8 +7,9 @@ const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const day = (s) => new Date(s + 'T12:00').toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' });
 const row = (r) => {
   const t = el('time', '', day(r.date)); t.dateTime = r.date;
-  return el('article', 'rel', el('div', '', el('strong', '', r.v), t), el('div', '', el('h3', '', r.titre), el('ul', '', ...r.notes.map((n) => el('li', '', n)))));
+  return el('article', 'rel', el('div', '', el('strong', '', r.v), t), el('div', '', el('p', 'tags', ...(r.projets || []).map((p) => el('span', p === 'Kustory' ? 'k' : '', p))), el('h3', '', r.titre), el('ul', '', ...r.notes.map((n) => el('li', '', n)))));
 };
+let moved = false; for (const t of ['wheel', 'touchstart', 'keydown', 'pointerdown']) addEventListener(t, () => { moved = true; }, { once: true, passive: true });
 fetch('versions.json', { cache: 'no-cache' }).then((r) => { if (!r.ok) throw 0; return r.json(); }).then((d) => {
   const last = d.versions[0]; if ($('sky-v') && d.skylanders) $('sky-v').textContent = d.skylanders;
   // « amis » : lien Google Drive de Kustory, ouvert aux seules personnes invitées.
@@ -17,6 +18,9 @@ fetch('versions.json', { cache: 'no-cache' }).then((r) => { if (!r.ok) throw 0; 
   if (!$('list')) return;
   const show = (n) => $('list').replaceChildren(...d.versions.slice(0, n).map(row));
   show(6);
+  // La liste arrive après coup et pousse la suite : on se replace sur l'ancre demandée.
+  const goal = location.hash && $(location.hash.slice(1));
+  if (goal && !moved) goal.scrollIntoView({ behavior: 'instant' });
   $('more').hidden = d.versions.length < 7;
   $('more').onclick = () => { show(d.versions.length); $('more').hidden = true; };
   const line = `Dernière version : ${last.v}, du ${day(last.date)}`;
