@@ -1,5 +1,6 @@
 // L'histoire en 3D : une mer d'encre que la caméra traverse au fil du défilement.
-// t = position dans l'histoire. 0 accueil, 1 vraie figurine, 2 partie à deux, 3 coffre, 4 progression.
+// T = position dans l'histoire : 0 accueil, 1 Skylanders, 2 vraie figurine, 3 partie à deux, 4 coffre, 5 progression.
+// Les objets des chapitres 2 à 5 comptent en t = T - 1.
 import * as THREE from 'three';
 
 const story = document.getElementById('story'), stage = document.getElementById('stage'), canvas = document.getElementById('ink');
@@ -9,7 +10,7 @@ const S = 3.2 / 717, CX = 502, CY = 535, SEA = -1.1, TAU = Math.PI * 2;
 const mix = (a, b, k) => a + (b - a) * k, cut = (x) => Math.min(1, Math.max(0, x));
 const ease = (x, a, b) => { const k = cut((x - a) / (b - a)); return k * k * (3 - 2 * k); };
 const bounce = (k) => { if (k < .55) return 1 - (k / .55) ** 2; const u = (k - .55) / .45; return Math.sin(u * Math.PI) * .16 * (1 - u); };
-const SKIES = [['#f4f4f2', '#0b0b0c'], ['#2558f0', '#1741c4'], ['#121216', '#08080a'], ['#ffd02e', '#f3b400'], ['#f4f4f2', '#d9dadf']].map((p) => p.map((c) => new THREE.Color().setStyle(c, THREE.LinearSRGBColorSpace)));
+const SKIES = [['#f4f4f2', '#0b0b0c'], ['#ff5a26', '#e8420e'], ['#2558f0', '#1741c4'], ['#121216', '#08080a'], ['#ffd02e', '#f3b400'], ['#f4f4f2', '#d9dadf']].map((p) => p.map((c) => new THREE.Color().setStyle(c, THREE.LinearSRGBColorSpace)));
 
 function outline() {
   const parts = document.querySelector('#k path').getAttribute('d').match(/M[^M]*/g).map((d) => {
@@ -106,6 +107,17 @@ function start() {
   const PC = { case: slab(3.3, 1.95, .14, .13), glass: new THREE.PlaneGeometry(3.08, 1.73), neck: slab(.34, .6, .1, .05), foot: new THREE.CylinderGeometry(.62, .66, .07, 36) };
   function computer(map) { const g = new THREE.Group(); mesh(PC.case, M.ink, 0, 1.5, 0, g); const s = mesh(PC.glass, new THREE.MeshBasicMaterial({ map, toneMapped: false }), 0, 1.5, .105, g); s.castShadow = false; mesh(PC.neck, M.grey, 0, .36, -.05, g); mesh(PC.foot, M.grey, 0, .04, -.05, g); return g; }
 
+  // ---------- La saga : six panneaux, un par jeu, écrits au canvas
+  const saga = new THREE.Group(); saga.position.set(-20, SEA, 0); world.add(saga);
+  const boardGeo = slab(1.86, 1.38, .12, .16), faceGeo = new THREE.PlaneGeometry(1.7, 1.22);
+  const boards = [['2011', ['Spyro’s', 'Adventure'], '#1b4fe0', '#fff'], ['2012', ['Giants'], '#121213', '#fff'], ['2013', ['Swap Force'], '#ffd02e', '#000'], ['2014', ['Trap Team'], '#f4f4f2', '#000'], ['2015', ['SuperChargers'], '#121213', '#fff'], ['2016', ['Imaginators'], '#1b4fe0', '#fff']].map(([year, name, bg, fg]) => {
+    const b = new THREE.Group(), c = document.createElement('canvas'), map = new THREE.CanvasTexture(c); c.width = 680; c.height = 488; map.colorSpace = THREE.SRGBColorSpace; map.anisotropy = 4; b.userData = { hop: -9 };
+    const paint = () => { const g = c.getContext('2d'); g.fillStyle = bg; g.fillRect(0, 0, 680, 488); g.fillStyle = fg; g.textAlign = 'center'; try { g.fontStretch = 'expanded'; } catch { /* selon le navigateur */ } g.font = '850 200px Archivo, Arial'; g.fillText(year, 340, name.length > 1 ? 210 : 240, 620); g.font = '800 82px Archivo, Arial'; name.forEach((n, i) => g.fillText(n, 340, (name.length > 1 ? 318 : 372) + i * 90, 620)); map.needsUpdate = true; };
+    paint(); document.fonts?.load('850 40px Archivo').then(() => { paint(); if (calm) step(0); });
+    const col = new THREE.Color(bg); mesh(boardGeo, phys(col), 0, 0, 0, b); for (const s of [1, -1]) { const f = mesh(faceGeo, new THREE.MeshBasicMaterial({ map, toneMapped: false }), 0, 0, s * .095, b); f.castShadow = false; if (s < 0) f.rotation.y = Math.PI; }
+    saga.add(b); return b;
+  });
+
   // ---------- Un îlot : un ordinateur, un socle USB et une figurine
   const isle = new THREE.CylinderGeometry(2.55, 2.7, .7, 64), pad = slab(1.45, 1.45, .13, .32).rotateX(-Math.PI / 2), glowRing = new THREE.TorusGeometry(.6, .035, 10, 60).rotateX(Math.PI / 2);
   function island(x, color, hat) {
@@ -178,10 +190,11 @@ gl_FragColor=vec4(o,1.);}` }));
   // ---------- La caméra : une pose par chapitre, w × h = ce qui doit tenir dans l'image
   let W = 1, H = 1, small = false, wide = true, dpr = 1, home = 1.7, gap = 11, kLogo = .8;
   const pose = (t) => {
-    const i = Math.min(4, Math.floor(t)), q = cut((t - i) / .5), mid = 17 + gap / 2;
+    const i = Math.min(5, Math.floor(t)), q = cut((t - i) / .5), mid = 17 + gap / 2;
     if (i === 0) return { at: [0, 0, 0], dir: [0, 0, 1], d: 9, s: [0, .23] };
     const side = wide ? .2 : 0, up = wide ? .02 : -.21;
     return [
+      { at: [-20, SEA + 1.95, 0], a: mix(.34, -.24, q), e: mix(.14, .22, q), w: 6.3, h: 4.6, s: [side, wide ? up : -.26] },
       { at: [17, SEA + 1.5, 0], a: mix(-.5, .32, q), e: mix(.3, .16, q), w: 6, h: 4.2, s: [side, up] },
       { at: [mid + .1, SEA + (wide ? 1.2 : 2.4), 0], a: mix(-.16, .16, q), e: .13, w: gap + 6.8, h: wide ? 7.6 : 6.8, s: [0, wide ? .2 : -.2], full: true },
       { at: [50, SEA + 1.95, 0], a: mix(.42, -.22, q), e: mix(.32, .2, q), w: 6.4, h: 5.4, s: [-side, up] },
@@ -195,12 +208,12 @@ gl_FragColor=vec4(o,1.);}` }));
   };
   const aim = new THREE.Vector2(), at2 = new THREE.Vector2(), look = new THREE.Vector3(), tmp = new THREE.Vector3();
   function shoot(t) {
-    const i = Math.min(4, Math.floor(t)), hold = i === 0 ? 0 : .5, k = i === 4 ? 0 : ease(t, i + hold, i + 1), a = solve(pose(Math.min(t, i + hold))), b = k ? solve(pose(i + 1)) : a, s = [mix(a.s[0], b.s[0], k), mix(a.s[1], b.s[1], k)];
+    const i = Math.min(5, Math.floor(t)), hold = i === 0 ? 0 : .5, k = i === 5 ? 0 : ease(t, i + hold, i + 1), a = solve(pose(Math.min(t, i + hold))), b = k ? solve(pose(i + 1)) : a, s = [mix(a.s[0], b.s[0], k), mix(a.s[1], b.s[1], k)];
     look.lerpVectors(a.at, b.at, k); camera.position.lerpVectors(a.pos, b.pos, k); camera.position.y += Math.sin(k * Math.PI) * 1.2; camera.position.z += Math.sin(k * Math.PI) * 3;
     if (t > .02) { camera.position.x += at2.x * .5 * Math.min(1, t * 2); camera.position.y = Math.max(SEA + .4, camera.position.y + at2.y * .3 * Math.min(1, t * 2)); }
     camera.lookAt(look); camera.setViewOffset(W, H, -s[0] * W, -s[1] * H, W, H); sea.position.x = camera.position.x;
     sun.target.position.copy(look); sun.position.copy(look).add(tmp.set(-5, 11, 7));
-    const turn = wide ? .75 : (i === 0 ? .5 : .88), c = i === 4 ? 0 : ease(t, i + (i ? turn : .55) - .06, i + (i ? turn : .55) + .06), n = Math.min(4, i + 1);
+    const turn = wide ? .75 : (i === 0 ? .5 : .88), c = i === 5 ? 0 : ease(t, i + (i ? turn : .55) - .06, i + (i ? turn : .55) + .06), n = Math.min(5, i + 1);
     sea.material.uniforms.ink.value.copy(SKIES[i][1]).lerp(SKIES[n][1], c); tint.copy(SKIES[i][0]).lerp(SKIES[n][0], c);
     stage.style.backgroundColor = `rgb(${[tint.r, tint.g, tint.b].map((v) => Math.round(v * 255)).join()})`;
   }
@@ -213,7 +226,7 @@ gl_FragColor=vec4(o,1.);}` }));
     sun.castShadow = wide; wire(gap); target(); if (calm) { T = goal; step(0); }
   }
   let dpr0 = innerWidth < 901 ? 1.5 : 1.75, T = 0, goal = 0;
-  function target() { const y = stage.getBoundingClientRect().top - chapters[0].getBoundingClientRect().top; goal = 0; chapters.forEach((c, i) => { const top = c.offsetTop - chapters[0].offsetTop, h = c.offsetHeight; if (y >= top) goal = i + cut((y - top) / h); }); goal = Math.min(4.98, goal); }
+  function target() { const y = stage.getBoundingClientRect().top - chapters[0].getBoundingClientRect().top; goal = 0; chapters.forEach((c, i) => { const top = c.offsetTop - chapters[0].offsetTop, h = c.offsetHeight; if (y >= top) goal = i + cut((y - top) / h); }); goal = Math.min(5.98, goal); }
 
   let spin = 0, speed = 0, press = -9;
   function shake() { speed += 7; press = clock; burst(tmp.set(rig.position.x, rig.position.y, .5), 34, 3.6); for (let i = 0; i < 4; i++) ripple(rig.position.x + Math.random() * 2 - 1, Math.random() * 2 - 1, .8); }
@@ -224,10 +237,10 @@ gl_FragColor=vec4(o,1.);}` }));
   let shot = 0;
 
   function step(dt) {
-    clock += dt; sea.material.uniforms.t.value = clock; const t = T; at2.lerp(aim, 1 - Math.exp(-dt * 5));
-    shoot(t);
+    clock += dt; sea.material.uniforms.t.value = clock; const raw = T, t = Math.max(0, raw - 1); at2.lerp(aim, 1 - Math.exp(-dt * 5));
+    shoot(raw);
     // Accueil
-    rig.visible = t < 1; link.visible = A.g.visible = B.g.visible = t > .3 && t < 3; chest.visible = t > 2.3 && t < 4.2; cloud.visible = t > 3.4;
+    rig.visible = raw < 1; saga.visible = raw > .25 && raw < 1.9; link.visible = A.g.visible = B.g.visible = t > .55 && t < 3; chest.visible = t > 2.3 && t < 4.2; cloud.visible = t > 3.4;
     if (rig.visible) {
       speed *= Math.exp(-dt * 1.1); spin += speed * dt; if (speed < 1.2) spin += (Math.round(spin / TAU) * TAU - spin) * Math.min(1, dt * 2.5);
       rig.scale.setScalar(kLogo); rig.position.set(home, SEA + (small ? .3 : .42) + 1.6 * kLogo + Math.sin(clock * .9) * .05, 0);
@@ -240,6 +253,7 @@ gl_FragColor=vec4(o,1.);}` }));
       }
     }
     lit.emissiveIntensity = .35 + Math.max(0, 1 - (clock - press)) * 1.6;
+    if (saga.visible) boards.forEach((b, i) => { const k = 1 - (1 - cut((raw - .8 - i * .03) / .3)) ** 3, a = clock - b.userData.hop, turn = a < .9 ? ease(a, 0, .9) * TAU : 0; b.position.set((i % 3 - 1) * 2.02, (i < 3 ? 2.72 : 1.16) + Math.sin(clock * 1.1 + i * 1.3) * .05 - (1 - k) * 4.6, i < 3 ? -.35 : .35); b.rotation.set(-.03, (1 - k) * 4 + turn + Math.sin(clock * .6 + i) * .06, 0); });
     // Figurines, écran et lien
     if (A.g.visible) {
       const a = land(A, cut((t - .7) / .36), 0x060607), b = land(B, cut((t - 1.72) / .34), 0xffc21a), level = Math.round(mix(1, 15, ease(t, 1.08, 1.5)));
@@ -267,7 +281,7 @@ gl_FragColor=vec4(o,1.);}` }));
     }
     renderer.render(scene, camera);
     // Sur petit écran, le texte s'efface avant de remonter sur la scène.
-    said.forEach((e, i) => { e.style.opacity = wide ? '' : 1 - ease(t, i + 1.5, i + 1.66); });
+    said.forEach((e, i) => { e.style.opacity = wide ? '' : 1 - ease(raw, i + 1.5, i + 1.66); });
     const show = t > 1.93 && t < 2.62, spots = [[17.25, wide ? 3.15 : -.75, 0], [17.25 + gap, wide ? 3.15 : -.75, 0], [arc[0].getPoint(wide ? .33 : .5, v1).x, v1.y - SEA + (wide ? .35 : .55), 0], [arc[1].getPoint(wide ? .67 : .5, v1).x, v1.y - SEA + (wide ? .8 : -.6), 0]];
     tags.forEach((e, i) => { e.classList.toggle('on', show); if (show) { v1.set(spots[i][0], SEA + spots[i][1], spots[i][2]).project(camera); e.style.transform = `translate(${(v1.x + 1) / 2 * W}px,${(1 - v1.y) / 2 * H}px) translate(-50%,-50%)`; } });
   }
@@ -282,7 +296,7 @@ gl_FragColor=vec4(o,1.);}` }));
     story.addEventListener('pointermove', (e) => { point(e); aim.copy(ndc); if (clock - trail > .13 && ray.ray.intersectPlane(flat, tmp) && tmp.distanceTo(camera.position) < 34) { trail = clock; ripple(tmp.x, tmp.z, .45); } });
     story.addEventListener('click', (e) => {
       if (e.target.closest('a,button')) return; point(e);
-      if (rig.visible && hit(rig)) return shake(); if (A.g.visible) for (const o of [A, B]) if (hit(o.f)) return hop(o.f);
+      if (rig.visible && hit(rig)) return shake(); if (saga.visible) for (const b of boards) if (hit(b)) return hop(b); if (A.g.visible) for (const o of [A, B]) if (hit(o.f)) return hop(o.f);
       if (chest.visible) { for (const p of prizes) if (hit(p)) return hop(p); if (hit(chest)) return reopen(); } if (cloud.visible) for (const f of riders) if (hit(f)) return hop(f);
       if (ray.ray.intersectPlane(flat, tmp) && tmp.distanceTo(camera.position) < 40) { ripple(tmp.x, tmp.z, 1.4); burst(tmp, 12, 2.4, tint.copy(sea.material.uniforms.ink.value).getHex()); }
     });
