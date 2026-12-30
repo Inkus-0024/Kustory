@@ -1,8 +1,19 @@
 {
  "amis": "https://drive.google.com/file/d/17Q93LHJ46PqkEPuePk5xvuyjRlgKprXU/view",
  "fichier": "0.30",
- "skylanders": "V0.23",
+ "skylanders": "V0.24",
  "versions": [
+  {
+   "v": "0.32",
+   "projets": ["Kustory"],
+   "date": "2026-12-30",
+   "titre": "De vraies affiches au mur",
+   "notes": [
+    "Huit vraies affiches de films et de séries décorent l’accueil.",
+    "Un clic sur la boîte la range dans l’étagère. Seul le bouton « Ouvrir » lance le jeu.",
+    "Le livret n’est plus tenu que par deux languettes, à gauche."
+   ]
+  },
   {
    "v": "0.31",
    "projets": ["Kustory", "Skylanders"],
