@@ -1,7 +1,22 @@
 {
  "amis": "https://drive.google.com/file/d/17Q93LHJ46PqkEPuePk5xvuyjRlgKprXU/view",
- "skylanders": "V0.22",
+ "fichier": "0.30",
+ "skylanders": "V0.23",
  "versions": [
+  {
+   "v": "0.31",
+   "projets": ["Kustory", "Skylanders"],
+   "date": "2026-12-30",
+   "titre": "Les échanges entre amis",
+   "notes": [
+    "Échange tes Skylanders virtuels avec tes amis, ou offre-les.",
+    "Vois qui est en ligne et à quel jeu il joue.",
+    "L’accueil a un mur en briques avec huit posters, un néon et des objets cultes.",
+    "La boîte du jeu est refaite, dehors et dedans.",
+    "Les coffres n’ont plus de trous et s’ouvrent avec de vrais bruits.",
+    "La prison des nuages a un nouveau logo."
+   ]
+  },
   {
    "v": "0.30",
    "projets": ["Skylanders"],
