@@ -1,8 +1,22 @@
 {
  "amis": "https://drive.google.com/file/d/17Q93LHJ46PqkEPuePk5xvuyjRlgKprXU/view",
  "fichier": "0.30",
- "skylanders": "V0.24",
+ "skylanders": "V0.25",
+ "yokai": "V0.1",
  "versions": [
+  {
+   "v": "0.33",
+   "projets": ["Kustory", "Skylanders", "Yo-kai Watch"],
+   "date": "2026-12-30",
+   "titre": "Yo-kai Watch 2 arrive",
+   "notes": [
+    "Yo-kai Watch 2 a sa boîte et sa propre interface dans Kustory.",
+    "Un bouton installe le launcher officiel de Roro, qui a fait la version PC. Il faut ta propre ROM européenne de Spectres Psychiques.",
+    "Les affiches du mur ne clignotent plus.",
+    "Le trait à droite des jaquettes est enlevé.",
+    "Un nouveau bruit accompagne le passage d’un coffre à l’autre."
+   ]
+  },
   {
    "v": "0.32",
    "projets": ["Kustory"],

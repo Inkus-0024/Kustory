@@ -99,3 +99,8 @@ nav a{white-space:nowrap}@media(min-width:901px) and (max-width:1300px){.edition
 @media(max-width:1100px){.btn.big{font-size:22px;padding-inline:24px;white-space:nowrap}}
 .edition p+p{margin-top:8px}
 .tags{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 8px}.tags span{padding:3px 12px 4px;border-radius:99px;background:var(--amber);color:#1b1204;font-size:15px;font-weight:800}.tags .k{background:#cfe0ff;color:var(--navy)}
+.tags .y{background:#6b3fd4;color:#fff}
+.yokai{background:linear-gradient(115deg,#38208a 38%,#8a3fc0 70%,#e070b0)}.yokai>img{width:100%;margin:-30px 0;animation:float 7s ease-in-out infinite alternate}
+.besoin{margin:-4px 0 26px;padding:14px 18px 16px;border-radius:18px;background:#24135f;max-width:460px;text-align:left}.besoin h4{margin:0;font:700 20px/1.3 var(--title)}.besoin ul{margin-top:6px;padding-left:20px}.besoin li+li{margin-top:4px}
+.sat3{width:27%;left:-3%;top:0;animation-duration:9s}.sat3 span{background:#6b3fd4;color:#fff}
+@media(max-width:900px){.sat3{left:3%;top:-2%}.yokai>img{margin:0 auto;max-width:460px}.besoin{margin-inline:auto}}
